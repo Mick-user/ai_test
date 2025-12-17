@@ -2,21 +2,11 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Helmet } from 'react-helmet';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Send, Sparkles, Gift, LogOut, User } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Send, Sparkles, Gift } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import ChatMessage from '@/components/ChatMessage';
 import ChristmasDecoration from '@/components/ChristmasDecoration';
 import { useToast } from '@/components/ui/use-toast';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 function getDeviceId() {
   let id = localStorage.getItem("device_id");
@@ -43,7 +33,6 @@ function ChatPage() {
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
   const { toast } = useToast();
-  const navigate = useNavigate();
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -63,15 +52,6 @@ function ChatPage() {
       return () => clearTimeout(timer);
     }
   }, [isLoading]);
-
-  const handleLogout = () => {
-    localStorage.removeItem('token');
-    toast({
-      title: "👋 See you later!",
-      description: "You've successfully logged out. Happy Holidays!",
-    });
-    navigate('/');
-  };
 
   const handleSendMessage = async () => {
     if (!inputValue.trim() || isLoading) return;
@@ -137,11 +117,6 @@ function ChatPage() {
       });
     } catch (error) {
       console.error(error);
-
-      if (error.message === "Not logged in") {
-        navigate('/');
-        return;
-      }
 
       toast({
         variant: "destructive",
@@ -211,36 +186,7 @@ function ChatPage() {
             className="w-full max-w-4xl bg-white/10 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 overflow-hidden"
           >
             {/* Header */}
-            <div className="bg-gradient-to-r from-red-600 to-green-600 p-6 border-b border-white/20 relative">
-              {/* Avatar and Logout - Positioned Absolute Top Right */}
-              <div className="absolute right-6 top-1/2 -translate-y-1/2 z-20">
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="relative h-10 w-10 rounded-full ring-2 ring-white/20 hover:ring-white/40 p-0 overflow-hidden bg-white/10">
-                      <Avatar className="h-10 w-10">
-                        <AvatarImage src="https://ui.shadcn.com/avatars/02.png" alt="User" />
-                        <AvatarFallback className="bg-green-700 text-white font-bold">
-                          <User className="h-5 w-5" />
-                        </AvatarFallback>
-                      </Avatar>
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent className="w-56" align="end" forceMount>
-                    <DropdownMenuLabel className="font-normal">
-                      <div className="flex flex-col space-y-1">
-                        <p className="text-sm font-medium leading-none">Elf Helper</p>
-                        <p className="text-xs leading-none text-muted-foreground">elf@northpole.com</p>
-                      </div>
-                    </DropdownMenuLabel>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem onClick={handleLogout} className="text-red-600 focus:text-red-600 cursor-pointer">
-                      <LogOut className="mr-2 h-4 w-4" />
-                      <span>Log out</span>
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
-
+            <div className="bg-gradient-to-r from-red-600 to-green-600 p-6 border-b border-white/20">
               <div className="flex items-center justify-center gap-3">
                 <Gift className="w-8 h-8 text-yellow-300" />
                 <h1 className="text-3xl font-bold text-white flex items-center gap-2">
